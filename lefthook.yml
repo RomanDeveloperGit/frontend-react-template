@@ -1,0 +1,56 @@
+glob_matcher: doublestar # т.к. у дефолтного gobwas паттерн "**/" не матчит файлы в корне
+
+commit-msg:
+  jobs:
+    - name: conventional-commits
+      run: yarn run commitlint --edit {1}
+      fail_text: |
+        Сообщение коммита не соответствует Conventional Commits:
+          <type>(<scope>)!: <описание>
+
+        Примеры:
+          feat(auth): add refresh token
+          fix: handle empty order list
+
+pre-commit:
+  piped: true
+  skip:
+    - merge
+    - rebase
+  jobs:
+    # Автоформат и автофикс только для staged-файлов
+    - name: prettier
+      glob: '**/*.{ts,tsx,js,jsx,css,json,md,yml,yaml,html}'
+      run: yarn prettier {staged_files} --write
+      stage_fixed: true
+    - name: eslint
+      glob: '**/*.{ts,tsx,js,jsx}'
+      run: yarn eslint {staged_files} --fix
+      stage_fixed: true
+    - name: stylelint
+      glob: '**/*.css'
+      run: yarn stylelint {staged_files} --fix --allow-empty-input
+      stage_fixed: true
+    # Все проверки: то, что не чинится автоматически, должно падать здесь
+    - name: checks
+      run: |
+        yarn ts:check && \
+        yarn lint:check && \
+        yarn stylelint:check && \
+        yarn format:check
+      fail_text: |
+        Проверки не проходят. Часть замечаний автофиксом не исправляется,
+        смотрите вывод выше.
+
+pre-push:
+  jobs:
+    - name: build
+      run: yarn build
+      fail_text: |
+        Сборка упала. Проверьте вывод выше или запустите локально:
+          yarn build
+    - name: test
+      run: yarn test
+      fail_text: |
+        Тесты упали. Проверьте вывод выше или запустите локально:
+          yarn test
