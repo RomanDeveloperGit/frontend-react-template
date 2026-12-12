@@ -1,3 +1,10 @@
+## [1.0.1](https://github.com/RomanDeveloperGit/frontend-react-template/compare/v1.0.0...v1.0.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* skip changelog from formatting ([57c4ce6](https://github.com/RomanDeveloperGit/frontend-react-template/commit/57c4ce695e0bcd26af1c3250c0c46d637a65412f))
+
 # 1.0.0 (2026-12-12)
 
 
