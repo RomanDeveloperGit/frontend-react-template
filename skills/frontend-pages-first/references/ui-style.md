@@ -494,7 +494,7 @@
 - Общие примитивы — в `shared/ui`, только после второго реального потребителя.
 - Одноразовые компоненты — в `ui` страницы.
 - Не подключай UI-библиотеку и не оборачивай готовые компоненты.
-- Держи стили рядом с компонентом: `ui.module.css` или принятый в проекте способ.
+- Держи стили рядом с компонентом и с тем же именем: `button.tsx` и `button.module.css`.
 - Глобальные токены и reset — в `app/styles`.
 - Не используй глобальные селекторы для компонентов.
 - Не используй inline-стили, кроме динамических CSS-переменных.
@@ -513,15 +513,15 @@
 
 ```text
 shared/ui/button/
-  ui.tsx
-  ui.module.css
+  button.tsx
+  button.module.css
   index.ts
 ```
 
 ```ts
 // shared/ui/button/index.ts
-export { Button } from './ui';
-export type { ButtonProps } from './ui';
+export { Button } from './button';
+export type { ButtonProps } from './button';
 ```
 
 ### Три уровня токенов

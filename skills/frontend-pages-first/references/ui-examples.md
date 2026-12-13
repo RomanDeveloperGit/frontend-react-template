@@ -5,9 +5,9 @@
 ## Button
 
 ```tsx
-// shared/ui/button/ui.tsx
+// shared/ui/button/button.tsx
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import styles from './ui.module.css';
+import styles from './button.module.css';
 
 type ButtonView = 'accent' | 'secondary' | 'outline' | 'ghost' | 'text';
 type ButtonTone = 'default' | 'danger';
@@ -70,7 +70,7 @@ export function Button({
 ```
 
 ```css
-/* shared/ui/button/ui.module.css */
+/* shared/ui/button/button.module.css */
 .button {
   --button-bg: transparent;
   --button-fg: var(--color-text);
@@ -193,10 +193,10 @@ export function Button({
 ## TextField
 
 ```tsx
-// shared/ui/text-field/ui.tsx
+// shared/ui/text-field/text-field.tsx
 import { useId } from 'react';
 import type { InputHTMLAttributes, ReactNode } from 'react';
-import styles from './ui.module.css';
+import styles from './text-field.module.css';
 
 export interface TextFieldProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
@@ -245,7 +245,7 @@ export function TextField({
 Ключевые стили:
 
 ```css
-/* shared/ui/text-field/ui.module.css */
+/* shared/ui/text-field/text-field.module.css */
 .field { display: flex; flex-direction: column; gap: var(--gap-8); }
 .label { color: var(--color-text-secondary); font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 500; line-height: 1.2; }
 
