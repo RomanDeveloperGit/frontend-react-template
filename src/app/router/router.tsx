@@ -1,6 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 
-import { HomePage } from '@/pages/home';
+import { HomePage } from '@/pages/home-page';
 
 import { ROUTES } from '@/shared/router';
 

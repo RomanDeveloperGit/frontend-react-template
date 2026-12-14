@@ -70,7 +70,7 @@ src/
     router/       createBrowserRouter, экран 404
     styles/       reset и глобальные стили
   pages/
-    home/         пример плоской страницы
+    home-page/    пример плоской страницы
   shared/
     api/          настроенные Ky-клиенты
     router/       ROUTES — контракт путей приложения

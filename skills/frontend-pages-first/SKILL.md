@@ -28,7 +28,7 @@ description: "Правила production-ready фронтенда на React/Type
 
 1. Bootstrap или инфраструктура приложения (корень React, роутер, провайдеры, глобальные стили) → `app`.
 2. Инфраструктура без домена (HTTP-клиент, примитивы, утилиты, контракт путей) → `shared`.
-3. Используется одной страницей → `pages/<page>/`.
+3. Используется одной страницей → `pages/<page>-page/`.
 4. Данные, состояние или API нужны 2+ страницам → `entities/<domain>/`.
 5. Действие с UI нужно 2+ страницам → `features/<action>/`.
 6. Составной UI-блок нужен 2+ страницам → `widgets/<block>/`.
@@ -47,7 +47,7 @@ description: "Правила production-ready фронтенда на React/Type
 Плоская страница — начинай с файлов:
 
 ```text
-pages/<page>/
+pages/<page>-page/
   index.ts        # public API: только экспорт, логики нет
   ui/<page>-page.tsx
   ui/<block>/<block>.tsx
@@ -81,13 +81,14 @@ pages/<page>/
 - Инициализация и очистка подписок вызываются явно, а не побочным импортом модуля.
 
 ```ts
-// pages/home/index.ts
+// pages/home-page/index.ts
 export { HomePage } from './ui/home-page';
 ```
 
 ## 5. Именование
 
 - Папки — `kebab-case`, файлы — `kebab-case`; файл и его папка называются одинаково: `ui/<block>/<block>.tsx`, `init-app.tsx`.
+- Каталоги страниц в `pages` тоже получают суффикс `-page`: `pages/home-page/`, `pages/login-page/`, а не `pages/home/`.
 - Файл называется по роли и смыслу, не по типу: `<domain>.ts`, а не `store.ts` или `helpers.ts`; `<block>-search.tsx`, а не `search.tsx`.
 - Компоненты — `PascalCase`, функции и переменные — `camelCase`, константы — `UPPER_SNAKE_CASE`, типы — `PascalCase`.
 - Сторы — `$<domain>`, эффекты — `load<Domain>Fx`, события — `pageMounted`, `retryClicked`, факты — `<domain>Loaded`.
@@ -136,7 +137,7 @@ type AsyncState<T> =
 Имя домена в примере условно: подставь своё.
 
 ```ts
-// pages/home/model/home.ts
+// pages/home-page/model/home.ts
 export const pageMounted = createEvent();
 export const retryClicked = createEvent();
 export const loadHomeFx = createEffect((s: AbortSignal) => homeApi.get(s));
@@ -227,7 +228,7 @@ export const http = ky.create({ timeout: 15_000, retry: { limit: 2, methods: ['g
 - [ ] `index.ts` содержит только экспорт, без логики.
 - [ ] Специфика блока живёт в блоке, а не в родителе.
 - [ ] Снаружи — импорт только через public API слайса (`index.ts`), без прямых путей в файлы; нет импортов внутри слоя и циклов.
-- [ ] Имя файла повторяет имя папки; папки и файлы `kebab-case`, компонент — по своему имени.
+- [ ] Имя файла повторяет имя папки; папки и файлы `kebab-case`, компонент — по своему имени; каталог страницы — с суффиксом `-page` (`pages/home-page/`).
 - [ ] Нет пустых слоёв и папок «на будущее».
 - [ ] Внешние данные валидируются Zod, типы выведены через `z.infer`; формы — на `react-hook-form` с резолвером Zod.
 - [ ] У асинхронного состояния явные `idle`, `pending`, `success`, `error` и действие повтора.
