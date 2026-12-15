@@ -1,7 +1,7 @@
 # frontend-template
 
 Каркас фронтенда: SPA на React и TypeScript, сборка Vite, роутинг, состояние,
-HTTP-клиент и валидация данных, строгая структура FSD pages-first, линтеры,
+HTTP-клиент и валидация данных, строгая структура FSD, линтеры,
 git-хуки и релизный цикл. Доменных экранов нет — приложение наращивается
 страницами поверх готовых слоёв.
 
@@ -24,7 +24,7 @@ git-хуки и релизный цикл. Доменных экранов не�
 
 - SPA на React 19 и TypeScript в strict-режиме
 - Vite как dev-сервер и сборщик, включён React Compiler
-- Структура FSD pages-first: обязательны `app`, `pages`, `shared`; `entities`,
+- Структура FSD: обязательны `app`, `pages`, `shared`; `entities`,
   `features`, `widgets` появляются только при реальном переиспользовании
 - Роутинг React Router: lazy-страницы, `errorElement`, экран 404
 - Состояние и эффекты на Effector, валидация внешних данных на Zod
@@ -67,10 +67,11 @@ src/
   app/            инициализация приложения
     init-app.tsx  корень React, StrictMode, devtools, глобальные стили
     ui/           App и error boundary с fallback
-    router/       createBrowserRouter, экран 404
+    router/       createBrowserRouter, маршруты и экран 404
     styles/       reset и глобальные стили
   pages/
-    home-page/    пример плоской страницы
+    home-page/    пример плоской страницы: index.ts, ui/home-page.tsx
+    not-found-page/  экран 404: index.ts, ui/not-found-page.tsx
   shared/
     api/          настроенные Ky-клиенты
     router/       ROUTES — контракт путей приложения
