@@ -1,3 +1,10 @@
+## [1.0.2](https://github.com/RomanDeveloperGit/frontend-react-template/compare/v1.0.1...v1.0.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* lint ([a0e03cb](https://github.com/RomanDeveloperGit/frontend-react-template/commit/a0e03cbab7313987504884f7305e14f6c14435da))
+
 ## [1.0.1](https://github.com/RomanDeveloperGit/frontend-react-template/compare/v1.0.0...v1.0.1) (2026-12-12)
 
 
